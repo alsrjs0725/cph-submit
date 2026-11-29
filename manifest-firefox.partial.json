@@ -8,6 +8,7 @@
         "*://localhost/*",
         "https://cses.fi/*",
         "*://codeforces.com/*",
+        "https://atcoder.jp/*",
         "*://maang.in/*",
         "webNavigation"
     ],
