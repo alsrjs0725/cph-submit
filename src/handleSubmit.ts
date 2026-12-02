@@ -1,6 +1,7 @@
 import config from './config';
 import log from './log';
 import { isAtCoderProblem, handleAtCoderSubmit } from './atcoderSubmit';
+import { isBaekjoonProblem, handleBaekjoonSubmit } from './baekjoonSubmit';
 
 declare const browser: any;
 
@@ -224,6 +225,9 @@ export const handleSubmit = async (
     }
     if (isAtCoderProblem(problemUrl)) {
         return handleAtCoderSubmit(languageId, sourceCode, problemUrl);
+    }
+    if (isBaekjoonProblem(problemUrl)) {
+        return handleBaekjoonSubmit(languageId, sourceCode, problemUrl);
     }
     if (isCSESProblem(problemUrl)) {
         return handleCSESSubmit(

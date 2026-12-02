@@ -6,6 +6,8 @@
         "https://cses.fi/*",
         "https://codeforces.com/*",
         "https://atcoder.jp/*",
+        "https://www.acmicpc.net/*",
+        "https://acmicpc.net/*",
         "https://maang.in/*"
     ],
     "background": {

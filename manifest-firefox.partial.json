@@ -9,6 +9,8 @@
         "https://cses.fi/*",
         "*://codeforces.com/*",
         "https://atcoder.jp/*",
+        "https://www.acmicpc.net/*",
+        "https://acmicpc.net/*",
         "*://maang.in/*",
         "webNavigation"
     ],
