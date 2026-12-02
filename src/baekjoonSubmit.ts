@@ -2,7 +2,7 @@
 //
 // The code is filled into the submit form in the user's own logged-in tab and
 // the page's own submit button is pressed. CAPTCHAs are never bypassed: if the
-// page shows one, we wait until the browser/user has completed it.
+// page shows a Turnstile challenge, we wait until it has been completed.
 
 import log from './log';
 
@@ -154,16 +154,16 @@ const fillBaekjoonForm = (
         return 'no-language';
     }
 
-    // If the page shows a CAPTCHA, wait until it has been completed by the
-    // browser/user, then press the page's own submit button.
-    const tokenSelector =
-        'input[name="cf-turnstile-response"], textarea[name="g-recaptcha-response"], textarea[name="h-captcha-response"]';
+    // BOJ uses invisible reCAPTCHA v3: the page's own click handler requests
+    // the token, so its (always empty) g-recaptcha-response field must not be
+    // waited on. Only a Cloudflare Turnstile widget, if one ever appears, is
+    // waited for until the browser/user completes it. Nothing is bypassed.
     const started = Date.now();
     const timer = setInterval(() => {
-        const tokens = Array.from(
-            document.querySelectorAll(tokenSelector),
-        ) as HTMLInputElement[];
-        if (tokens.every((t) => t.value)) {
+        const turnstile = document.querySelector(
+            'input[name="cf-turnstile-response"]',
+        ) as HTMLInputElement | null;
+        if (!turnstile || turnstile.value) {
             clearInterval(timer);
             submitBtn.click();
         } else if (Date.now() - started > 5 * 60 * 1000) {
